@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA SWARM — arcade arena shooter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-label">SHIPS</div>
+      <div id="lives" class="hud-ships"></div>
+      <div class="hud-label hud-bombs-label">NOVA</div>
+      <div id="bombs" class="hud-bombs"></div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-label">SCORE</div>
+      <div id="score" class="hud-score">0</div>
+      <div id="combo" class="hud-combo"></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-label">WAVE</div>
+      <div id="wave" class="hud-wave">01</div>
+      <div id="hostiles" class="hud-hostiles"></div>
+    </div>
+  </div>
+
+  <div id="wavebanner" class="hidden"></div>
+
+  <div id="title" class="overlay">
+    <div class="title-kicker">MAKE.FUN ARCADE &middot; 24H BOUNTY ENTRY</div>
+    <h1 class="title-logo">NOVA<span>SWARM</span></h1>
+    <p class="title-tag">Hold the line against the swarm. Chain kills, grab cores, save your novas.</p>
+    <div class="title-controls">
+      <div><b>WASD / ARROWS</b><span>fly</span></div>
+      <div><b>MOUSE</b><span>aim &amp; hold to fire</span></div>
+      <div><b>SPACE</b><span>nova bomb</span></div>
+      <div><b>P</b><span>pause</span><b class="sep">R</b><span>restart</span></div>
+    </div>
+    <button id="startBtn" type="button">LAUNCH &mdash; CLICK OR PRESS ENTER</button>
+    <div id="best" class="title-best"></div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="over-kicker">THE SWARM GOT YOU</div>
+    <h2 class="over-title">GAME OVER</h2>
+    <div class="over-label">FINAL SCORE</div>
+    <div id="finalScore" class="over-score">0</div>
+    <div class="over-stats">
+      <div><b id="statWave">1</b><span>wave reached</span></div>
+      <div><b id="statKills">0</b><span>swarm destroyed</span></div>
+      <div><b id="statCombo">x1</b><span>best combo</span></div>
+      <div><b id="statAccuracy">0%</b><span>accuracy</span></div>
+    </div>
+    <div id="newBest" class="over-best hidden">NEW BEST SCORE</div>
+    <button id="retryBtn" type="button">RETRY &mdash; PRESS R</button>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <h2 class="over-title">PAUSED</h2>
+    <p class="title-tag">Press P to resume. Press R to restart.</p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

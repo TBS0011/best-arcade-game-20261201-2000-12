@@ -1,0 +1,191 @@
+/* NOVA SWARM — page and HUD styling. Pure CSS, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #02040a;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #dfe9ff;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  display: block;
+  background: #050914;
+  box-shadow: 0 0 80px rgba(76, 201, 240, 0.12);
+}
+
+.hidden { display: none !important; }
+
+/* ---- HUD top bar ---- */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 177.78vh);
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 22px 0;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: #7fa8d9;
+  font-weight: 700;
+}
+
+.hud-left, .hud-right { width: 220px; }
+.hud-right { text-align: right; }
+
+.hud-ships { font-size: 20px; line-height: 1.2; letter-spacing: 2px; color: #4cc9f0; }
+.hud-ships .lost { color: #2a3a55; }
+.hud-bombs-label { margin-top: 6px; }
+.hud-bombs { font-size: 15px; letter-spacing: 3px; color: #ffe66d; }
+.hud-bombs .empty { color: #2a3a55; }
+
+.hud-center { text-align: center; flex: 1; }
+.hud-score {
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.hud-combo {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ff9f1c;
+  height: 20px;
+  letter-spacing: 0.12em;
+}
+.hud-wave {
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.hud-hostiles { font-size: 12px; color: #ff4d6d; font-weight: 700; letter-spacing: 0.14em; }
+
+/* ---- wave banner ---- */
+#wavebanner {
+  position: absolute;
+  top: 38%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  font-size: 54px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(76, 201, 240, 0.9), 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ---- overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(3, 6, 16, 0.72);
+  padding: 24px;
+}
+
+.title-kicker, .over-kicker {
+  font-size: 13px;
+  letter-spacing: 0.45em;
+  color: #7fa8d9;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.title-logo {
+  font-size: 92px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #4cc9f0;
+  text-shadow: 0 0 34px rgba(76, 201, 240, 0.75);
+}
+.title-logo span { color: #ff4d6d; text-shadow: 0 0 34px rgba(255, 77, 109, 0.75); }
+
+.title-tag { font-size: 18px; color: #b9cdea; margin: 18px 0 26px; max-width: 560px; }
+
+.title-controls {
+  display: flex;
+  gap: 34px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.title-controls div { font-size: 14px; color: #dfe9ff; }
+.title-controls b { color: #ffe66d; margin-right: 7px; }
+.title-controls b.sep { margin-left: 16px; }
+.title-controls span { color: #8fa9cc; }
+
+button {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #04101f;
+  background: linear-gradient(180deg, #7ee0ff, #2fa8d8);
+  border: none;
+  border-radius: 8px;
+  padding: 15px 30px;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(76, 201, 240, 0.55);
+}
+button:hover { filter: brightness(1.12); }
+
+.title-best { margin-top: 22px; font-size: 14px; letter-spacing: 0.22em; color: #ffe66d; font-weight: 700; }
+
+.over-title {
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ff4d6d;
+  text-shadow: 0 0 30px rgba(255, 77, 109, 0.7);
+  line-height: 1;
+}
+.over-label { margin-top: 22px; font-size: 12px; letter-spacing: 0.4em; color: #7fa8d9; font-weight: 700; }
+.over-score {
+  font-size: 64px;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.over-stats {
+  display: flex;
+  gap: 44px;
+  margin: 26px 0 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.over-stats div { display: flex; flex-direction: column; }
+.over-stats b { font-size: 30px; color: #4cc9f0; font-variant-numeric: tabular-nums; }
+.over-stats span { font-size: 12px; letter-spacing: 0.18em; color: #8fa9cc; margin-top: 4px; }
+.over-best { margin-top: 8px; font-size: 16px; font-weight: 900; letter-spacing: 0.3em; color: #ffe66d; }
+#retryBtn { margin-top: 26px; }
